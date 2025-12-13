@@ -28,6 +28,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import type { IErrorResponse } from "./types";
 
+
 const formSchema = z.object({
   username: z
     .string()
@@ -74,9 +75,9 @@ export const Login = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "adham",
+      username: "Adham_Rashidov",
       password: "Adham123!",
-      role: "Admin",
+      role: "Teacher",
     },
   });
 
@@ -85,6 +86,7 @@ export const Login = () => {
       onSuccess: (res) => {
         Cookie.set("token", res.data.token);
         Cookie.set("role", res.data.user.role.toLowerCase());
+        Cookie.set("userId", res.data.user.id);
         toast.success(res.message.uz, {
           position: "top-center",
           style: {
@@ -182,7 +184,11 @@ export const Login = () => {
                 </FormItem>
               )}
             />
-            <Button className="w-full" size={"xl"} type="submit">
+            <Button
+              className="w-full text-2xl h-[50px]"
+              size={"lg"}
+              type="submit"
+            >
               {isPending ? <Spinner /> : ""} Submit
             </Button>
           </form>

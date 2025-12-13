@@ -15,16 +15,18 @@ import {
 } from "@/components/ui/sidebar";
 
 // Menu items.
-import { Logo } from "@/assets/icons/logo"; 
+import { Logo } from "@/assets/icons/logo";
 import { Link } from "react-router-dom";
 import { ActiveLink } from "@/components/active-link";
+import { LogoutButton } from "@/components/logoutButton";
+import { ThemeToggle } from "@/components/themeToggle";
 
 export function AppSidebar({ role }: { role: "admin" | "teacher" }) {
   return (
     <Sidebar>
       <SidebarHeader className="p-3">
         <Link to={`/app/${role}`}>
-          <Logo/>
+          <Logo />
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -43,7 +45,10 @@ export function AppSidebar({ role }: { role: "admin" | "teacher" }) {
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarContent>
-      <SidebarFooter />
+      <SidebarFooter>
+        <ThemeToggle size={"icon"} variant={"secondary"} />
+        <LogoutButton variant={"destructive"} size={"lg"} />
+      </SidebarFooter>
     </Sidebar>
   );
 }

@@ -31,7 +31,7 @@ export const links = {
 	teacher: [
 		{
 			title: "Home",
-			url: "#",
+			url: "/app/teacher/home",
 			icon: Home,
 		},
 		{
@@ -41,12 +41,12 @@ export const links = {
 		},
 		{
 			title: "Group",
-			url: "#",
+			url: "/app/teacher/group",
 			icon: Group,
 		},
 		{
 			title: "Students",
-			url: "#",
+			url: "/app/teacher/students",
 			icon: User,
 		},
 	],
