@@ -4,6 +4,7 @@ import Cookies from "js-cookie";
 
 const request = axios.create({
 	baseURL: "http://localhost:3000/api/v1",
+	timeout:500
 });
 
 request.interceptors.request.use((config) => {

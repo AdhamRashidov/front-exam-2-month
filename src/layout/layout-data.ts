@@ -36,7 +36,7 @@ export const links = {
 		},
 		{
 			title: "Inbox",
-			url: "#",
+			url: "/app/teacher/inbox",
 			icon: Camera,
 		},
 		{
@@ -49,5 +49,10 @@ export const links = {
 			url: "/app/teacher/students",
 			icon: User,
 		},
+		{
+			title: "Settings",
+			url: "/app/teacher/settings",
+			icon: Settings,
+		}
 	],
 };

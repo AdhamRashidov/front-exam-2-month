@@ -27,7 +27,7 @@ import Cookie from "js-cookie";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import type { IErrorResponse } from "./types";
-
+import { ThemeToggle } from "@/components/themeToggle";
 
 const formSchema = z.object({
   username: z
@@ -70,8 +70,12 @@ const formSchema = z.object({
 });
 
 export const Login = () => {
-  const { mutate, isPending } = useLogin();
   const navigate = useNavigate();
+  const cookieToken = Cookie.get("token");
+  const cookierole = Cookie.get("role");
+  if (cookieToken && cookierole == "teacher") navigate("/app/teacher");
+  else if (cookieToken && cookierole == "admin") navigate("/app/admin");
+  const { mutate, isPending } = useLogin();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -114,13 +118,11 @@ export const Login = () => {
 
   return (
     <div className="fixed bg-secondary inset-0 flex items-center justify-center">
-      <Button
-        variant={"outline"}
-        className="absolute right-5 top-5 cursor-pointer"
-      >
-        Sign up
-      </Button>
-      <div className="w-[500px] bg-white shadow-lg rounded-lg p-6 border-4 border-s-primary/50">
+      <div className="absolute right-5 top-5 cursor-pointer flex justify-center items-center gap-5">
+        <ThemeToggle variant={"link"} />
+        <Button variant={"outline"}>Sign up</Button>
+      </div>
+      <div className="w-[500px] bg-card shadow-lg rounded-lg p-6 border border-primary/50">
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
@@ -130,7 +132,7 @@ export const Login = () => {
               control={form.control}
               name="role"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="text-chart-4">
                   <FormLabel className="text-[18px] text-chart-3">
                     Role
                   </FormLabel>
@@ -139,10 +141,10 @@ export const Login = () => {
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Role" />
+                      <SelectTrigger className="w-full p-5 bg-card">
+                        <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="text-chart-5 shadow-xl">
+                      <SelectContent className="shadow-xl text-primary">
                         <SelectItem value="Admin">Admin</SelectItem>
                         <SelectItem value="Teacher">Teacher</SelectItem>
                       </SelectContent>
@@ -162,7 +164,11 @@ export const Login = () => {
                     Username
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder="shadcn" {...field} />
+                    <Input
+                      className="p-5 bg-card text-chart-4"
+                      placeholder="shadcn"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -178,7 +184,11 @@ export const Login = () => {
                     Password
                   </FormLabel>
                   <FormControl>
-                    <PasswordInput placeholder="1234" {...field} />
+                    <PasswordInput
+                      className="p-5 bg-card text-chart-4"
+                      placeholder="1234"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

@@ -128,3 +128,29 @@ body {
 .b {
 	border: 1px solid red;
 }
+
+table tbody tr:nth-child(odd) {
+	background-color: var(--background);
+}
+
+table tbody tr:nth-child(even) {
+	background-color: var(--muted)
+}
+
+table tbody tr:nth-child(odd):hover {
+	@apply bg-accent/20;
+}
+
+table tbody tr:nth-child(even):hover {
+	@apply bg-accent/30;
+}
+
+table thead th {
+	@apply py-5 text-[18px] text-primary tracking-wider;
+}
+
+
+input:-webkit-autofill {
+	-webkit-text-fill-color: var(--chart-4) !important;
+	-webkit-box-shadow: 0 0 0px 1000px var(--card) inset !important;
+}

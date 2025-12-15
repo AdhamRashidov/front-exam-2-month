@@ -1,5 +1,5 @@
 import React from "react";
-import { useTeacherGroupList } from "../components/useTeacherGrouplist";
+import { useTeacherGroupList } from "../components/useTeacherGroupList";
 import type { ColumnDef } from "@tanstack/react-table";
 import { TeacherTable } from "../../admin/components/table";
 import { Spinner } from "@/components/ui/spinner";
